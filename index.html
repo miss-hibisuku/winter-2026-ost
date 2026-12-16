@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miss Hibisuku presents: Winter 2026 OST Selection</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+      font-family: 'Georgia', serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* --- FLOCONS --- */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: normal;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+      z-index: 1;
+    }
+    h1 span { color: #e8a0bf; }
+    #winamp-container {
+      width: 452px;
+      height: 310px;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Miss Hibisuku presents <span>Winter 2026</span> OST Selection</h1>
+  <div id="winamp-container"></div>
+
+  <script src="https://unpkg.com/webamp@1.5.0/built/webamp.bundle.min.js"></script>
+  <script>
+    const webamp = new Webamp({
+      initialTracks: [
+        { metaData: { artist: "Sae", title: "ANGELIC MAZE (Monochrome)" }, url: "./audio/01.mp3" },
+        { metaData: { artist: "Aoi Yuzuki", title: "Snow (Kanon)" }, url: "./audio/02.mp3" },
+        { metaData: { artist: "Takeshi Abo", title: "BGM 1 (Monochrome)" }, url: "./audio/03.mp3" },
+      ],
+      initialSkin: {
+        url: "https://skins.webamp.org/skin/abbc73b6f6f6f9eee5483681cf85cf6398/Card_Captor_Sakura_-_Purple_Tomoyo.wsz"
+      }
+    });
+    webamp.renderWhenReady(document.getElementById('winamp-container'));
+
+    // --- GÉNÉRER LES FLOCONS ---
+    const symbols = ['❄', '❅', '❆', '✻', '•'];
+    for (let i = 0; i < 40; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+      flake.style.animationDuration = (Math.random() * 15 + 20) + 's';
+      flake.style.animationDelay = (Math.random() * 10) + 's';
+      flake.style.opacity = Math.random() * 0.5 + 0.3;
+      document.body.appendChild(flake);
+    }
+  </script>
+</body>
+</html>   
