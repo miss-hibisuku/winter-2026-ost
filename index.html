@@ -39,10 +39,11 @@
     }
     h1 span { color: #e8a0bf; }
     #winamp-container {
-      width: 452px;
-      height: 310px;
-      z-index: 1;
-    }
+  width: 452px;
+  height: 310px;
+  z-index: 1;
+  transform: scale(1.5);
+}   
   </style>
 </head>
 <body>
@@ -52,6 +53,7 @@
   <script src="https://unpkg.com/webamp@1.5.0/built/webamp.bundle.min.js"></script>
   <script>
     const webamp = new Webamp({
+      autoplay: true
       initialTracks: [
         { metaData: { artist: "Takeshi Abo", title: "雛水 -Apostle- (monochrome)" }, url: "./audio/01.mp3" },
         { metaData: { artist: "Takeshi Abo", title: "慈愛 -The third messiah- (monochrome)" }, url: "./audio/02.mp3" },
@@ -76,5 +78,8 @@
       document.body.appendChild(flake);
     }
   </script>
+  <p style="position:fixed; bottom:10px; font-size:0.75rem; opacity:0.5; z-index:1;">
+  ♪ click anywhere to enable sound
+</p>   
 </body>
 </html>   
