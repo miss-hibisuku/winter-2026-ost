@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miss Hibisuku presents: Winter 2026 OST Selection</title>
+  <link rel="icon" href="/favicon.png">
   <style>
     body {
       margin: 0;
@@ -47,6 +48,7 @@
       pointer-events: none;
       animation: fall linear infinite;
       opacity: 0.7;
+      z-index: 1;
     }
     @keyframes fall {
       0%   { transform: translateY(-10px) rotate(0deg); }
@@ -69,7 +71,7 @@
 </head>
 <body>
   <img src="images/lady-snow.jpg" class="image-droite" alt="">
-  <img src="images/lady-snow-2.jpg" class="image-gauche" alt="">
+  <img src="images/mon-image-gauche.png" class="image-gauche" alt="">
 
   <h1>Miss Hibisuku presents <span>Winter 2026</span> OST Selection</h1>
   <div id="winamp-container"></div>
@@ -89,16 +91,10 @@
   });
   webamp.renderWhenReady(document.getElementById('winamp-container'));
 
-  // Clic pour démarrer la musique
   document.body.addEventListener('click', function startMusic() {
     webamp.play();
     document.body.removeEventListener('click', startMusic);
   }, { once: true });
-
-  // Boucle : passe à la piste suivante automatiquement
-  webamp.addEventListener('trackended', function() {
-    webamp.nextTrack();
-  });
 
   const symbols = ['❄', '❅', '❆', '✻', '•'];
   for (let i = 0; i < 40; i++) {
@@ -112,9 +108,9 @@
     flake.style.opacity = Math.random() * 0.5 + 0.3;
     document.body.appendChild(flake);
   }
-  </script>
+</script>
   <p style="position:fixed; bottom:10px; font-size:0.75rem; opacity:0.5; z-index:1;">
   ♪ click anywhere to enable sound or press play on the player
 </p>
 </body>
-</html>
+</html>   
