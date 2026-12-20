@@ -24,7 +24,18 @@
       width: 24%;
       height: 60vh;
       object-fit: contain;
-      opacity: 0.4;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .image-gauche {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 24%;
+      height: 60vh;
+      object-fit: contain;
+      opacity: 0.5;
       pointer-events: none;
       z-index: 0;
     }
@@ -58,6 +69,7 @@
 </head>
 <body>
   <img src="images/lady-snow.jpg" class="image-droite" alt="">
+  <img src="images/lady-snow-2.jpg" class="image-gauche" alt="">
 
   <h1>Miss Hibisuku presents <span>Winter 2026</span> OST Selection</h1>
   <div id="winamp-container"></div>
@@ -77,11 +89,16 @@
   });
   webamp.renderWhenReady(document.getElementById('winamp-container'));
 
-  // ← AJOUTÉ : clic pour démarrer la musique
+  // Clic pour démarrer la musique
   document.body.addEventListener('click', function startMusic() {
     webamp.play();
     document.body.removeEventListener('click', startMusic);
   }, { once: true });
+
+  // Boucle : passe à la piste suivante automatiquement
+  webamp.addEventListener('trackended', function() {
+    webamp.nextTrack();
+  });
 
   const symbols = ['❄', '❅', '❆', '✻', '•'];
   for (let i = 0; i < 40; i++) {
@@ -95,7 +112,7 @@
     flake.style.opacity = Math.random() * 0.5 + 0.3;
     document.body.appendChild(flake);
   }
-</script>
+  </script>
   <p style="position:fixed; bottom:10px; font-size:0.75rem; opacity:0.5; z-index:1;">
   ♪ click anywhere to enable sound or press play on the player
 </p>
