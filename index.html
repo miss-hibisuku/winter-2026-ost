@@ -41,23 +41,16 @@
       z-index: 0;
     }
     .image-bas-droite {
-  position: fixed;
-  right: 15%;
-  bottom: 0;
-  width: 24%;
-  height: 35vh;
-  object-fit: contain;
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 0;
-}
-    @media (max-width: 768px) {
-  .image-bas-droite {
-    right: 5%;       /* plus près du bord droit */
-    bottom: -5vh;    /* descend un peu sous le bord */
-    height: 30dvh;   /* dvh = dynamic viewport height (mieux géré sur iOS) */
-    width: 30%;
-  }
+      position: fixed;
+      right: 15%;
+      bottom: 0;
+      width: 24%;
+      height: 35vh;
+      object-fit: contain;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
     .snowflake {
       position: fixed;
       top: -10px;
@@ -85,12 +78,20 @@
       height: 310px;
       z-index: 1;
     }
+    @media (max-width: 768px) {
+      .image-bas-droite {
+        right: 5%;
+        bottom: -5vh;
+        height: 30dvh;
+        width: 30%;
+      }
+    }
   </style>
 </head>
 <body>
   <img src="images/lady-snow.jpg" class="image-droite" alt="">
   <img src="images/lady-snow-2.jpg" class="image-gauche" alt="">
-  <img src="images/two-lady-snow.png" class="image-bas-droite" alt="">   
+  <img src="images/two-lady-snow.png" class="image-bas-droite" alt="">
 
   <h1>Miss Hibisuku presents <span>Winter 2026</span> OST Selection</h1>
   <div id="winamp-container"></div>
@@ -127,9 +128,9 @@
     flake.style.opacity = Math.random() * 0.5 + 0.3;
     document.body.appendChild(flake);
   }
-</script>
+  </script>
   <p style="position:fixed; bottom:10px; font-size:0.75rem; opacity:0.5; z-index:1;">
   ♪ click anywhere to enable sound or press play on the player
-</p>
+  </p>
 </body>
 </html>   
