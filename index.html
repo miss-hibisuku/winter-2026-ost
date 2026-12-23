@@ -51,6 +51,13 @@
   pointer-events: none;
   z-index: 0;
 }
+    @media (max-width: 768px) {
+  .image-bas-droite {
+    right: 5%;       /* plus près du bord droit */
+    bottom: -5vh;    /* descend un peu sous le bord */
+    height: 30dvh;   /* dvh = dynamic viewport height (mieux géré sur iOS) */
+    width: 30%;
+  }
     .snowflake {
       position: fixed;
       top: -10px;
