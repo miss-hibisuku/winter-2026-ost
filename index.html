@@ -539,7 +539,7 @@
   });
 
   // ===== GUESTBOOK SUPABASE =====
-  const supabaseClient = createClient("https://fxmknbudvakthboutwra.supabase.co", "sb_publishable_wMcuOSR6uFuIfkX3dt3WYw_Q0rMG9pE");
+  const supabaseClient = supabase.createClient("https://fxmknbudvakthboutwra.supabase.co", "sb_publishable_wMcuOSR6uFuIfkX3dt3WYw_Q0rMG9pE");   
 
   const guestbookForm = document.getElementById('guestbook-form');
   const guestbookList = document.getElementById('guestbook-list');
