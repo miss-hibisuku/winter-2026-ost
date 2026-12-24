@@ -153,20 +153,13 @@
       opacity: 0.7;
     }
 
-    /* ===== CONTENT ROW (desktop: tracklist gauche + guestbook droite) ===== */
-    .content-row {
-      z-index: 1;
-      display: flex;
-      gap: 12px;
-      margin-top: 12px;
-      align-items: flex-start;
-    }
-
-    /* ===== TRACKLIST (gauche sur desktop) ===== */
+    /* ===== TRACKLIST (centrée sous le player) ===== */
     .tracklist {
-      width: 200px;
+      z-index: 1;
+      width: 340px;
       max-height: 200px;
       overflow-y: auto;
+      margin-top: 12px;
       background: rgba(0, 1, 84, 0.7);
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 8px;
@@ -209,8 +202,13 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== GUESTBOOK (droite sur desktop) ===== */
+    /* ===== GUESTBOOK (fixé à gauche sur desktop) ===== */
     .guestbook {
+      position: fixed;
+      left: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
       width: 180px;
       background: rgba(0, 1, 84, 0.7);
       border: 1px solid rgba(255,255,255,0.15);
@@ -315,18 +313,15 @@
         min-height: 180px;
         width: 50vw;
       }
-      .content-row {
-        flex-direction: column;
-        align-items: center;
-        width: 50vw;
-      }
       .tracklist {
-        width: 100%;
+        width: 50vw;
         max-height: 150px;
       }
       .guestbook {
+        position: static;
+        transform: none;
+        width: 50vw;
         display: none;
-        width: 100%;
       }
       .guestbook.open {
         display: block;
@@ -367,17 +362,16 @@
     </div>
   </div>
 
-  <div class="content-row">
-    <div class="tracklist" id="tracklist"></div>
-    <div class="guestbook" id="guestbook">
-      <h2>Guestbook</h2>
-      <form id="guestbook-form">
-        <input type="text" id="gb-name" placeholder="Your name" required maxlength="30">
-        <textarea id="gb-message" placeholder="Your message..." required maxlength="200"></textarea>
-        <button type="submit">Send</button>
-      </form>
-      <div class="guestbook-list" id="guestbook-list"></div>
-    </div>
+  <div class="tracklist" id="tracklist"></div>
+
+  <div class="guestbook" id="guestbook">
+    <h2>Guestbook</h2>
+    <form id="guestbook-form">
+      <input type="text" id="gb-name" placeholder="Your name" required maxlength="30">
+      <textarea id="gb-message" placeholder="Your message..." required maxlength="200"></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <div class="guestbook-list" id="guestbook-list"></div>
   </div>
 
   <button class="guestbook-toggle" id="guestbook-toggle">Guestbook</button>
@@ -395,7 +389,7 @@
     { artist: "Shugo Chara", title: "Happy Xmas", url: "./audio/07.mp3" },
     { artist: "来兎", title: "Raison D'etre", url: "./audio/08.mp3" },
     { artist: "Snow Kiss [ONE]", title: "Eternity - Midnight TV Version", url: "./audio/09.mp3" },
-    { artist: "Snow Moon Flower", title: "02.white grace - original", url: "./audio/10.mp3" },
+    { artist: "Snow Moon Flower", title: "white grace - original", url: "./audio/10.mp3" },
     { artist: "Fragments of memories", title: "追想", url: "./audio/11.mp3" },
     { artist: "Gin'iro no Ki ~Konayuki no Photograph~", title: "DREAM EATER", url: "./audio/12.mp3" },
     { artist: "APPLE LEAF", title: "White Album -Christmas Eve-", url: "./audio/13.mp3" },
