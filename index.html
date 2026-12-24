@@ -89,7 +89,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background: linear-gradient(rgba(0,1,84,0.6), rgba(0,1,84,0.6)), url("images/image-player.png") center/cover no-repeat;
+      background: linear-gradient(rgba(0,1,84,0.6), rgba(0,1,84,0.6)), url("images/image-player.jpg") center/cover no-repeat;
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 8px;
       padding: 16px;
@@ -495,7 +495,7 @@
   }
 
   // ===== GUESTBOOK SUPABASE =====
-  const supabase = createClient("https://fxmknbudvakthboutwra.supabase.co", "sb_publishable_wMcuOSR6uFuIfkX3dt3WYw_Q0rMG9pE");
+  const supabaseClient = createClient("https://fxmknbudvakthboutwra.supabase.co", "sb_publishable_wMcuOSR6uFuIfkX3dt3WYw_Q0rMG9pE");
 
   const guestbookForm = document.getElementById('guestbook-form');
   const guestbookList = document.getElementById('guestbook-list');
@@ -505,7 +505,7 @@
     const name = document.getElementById('gb-name').value.trim();
     const message = document.getElementById('gb-message').value.trim();
     if (!name || !message) return;
-    await supabase.from('guestbook').insert({
+    await supabaseClient.from('guestbook').insert({
       name: name,
       message: message,
       date: new Date().toISOString()
@@ -514,7 +514,7 @@
   });
 
   async function loadMessages() {
-    const { data } = await supabase
+    const { data } = await supabaseClient
       .from('guestbook')
       .select('*')
       .order('date', { ascending: false })
@@ -531,7 +531,7 @@
   }
   loadMessages();
 
-  supabase.channel('guestbook-changes')
+  supabaseClient.channel('guestbook-changes')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'guestbook' }, () => {
       loadMessages();
     })
@@ -541,4 +541,4 @@
   ♪ click anywhere to enable sound
   </p>
 </body>
-</html>
+</html>   
