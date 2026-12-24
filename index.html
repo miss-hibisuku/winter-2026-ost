@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miss Hibisuku presents: Winter 2026 OST Selection</title>
   <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
   <style>
     body {
       margin: 0;
@@ -16,7 +19,6 @@
       background: linear-gradient(180deg, #000154 0%, #000a8a 100%);
       font-family: 'Georgia', serif;
       color: #fff;
-      overflow: hidden;
     }
     .image-droite {
       position: fixed;
@@ -66,6 +68,7 @@
       100% { transform: translateY(100vh) rotate(360deg); }
     }
     h1 {
+      font-family: 'DotGothic16', monospace;
       font-size: 1.4rem;
       font-weight: normal;
       letter-spacing: 0.05em;
@@ -77,6 +80,27 @@
       width: 416px;
       height: 282px;
       z-index: 1;
+    }
+    #tracklist {
+      font-family: 'DotGothic16', monospace;
+      z-index: 1;
+      max-height: 200px;
+      overflow-y: auto;
+      width: 320px;
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+    #tracklist div {
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    #tracklist div:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    #tracklist div.active {
+      color: #e8a0bf;
     }
     @media (max-width: 768px) {
       .image-bas-droite {
@@ -90,6 +114,13 @@
         width: 35%;
         height: 70vh;
       }
+      #winamp-container {
+        width: 320px;
+        height: 216px;
+      }
+      #tracklist {
+        width: 280px;
+      }
     }
   </style>
 </head>
@@ -100,8 +131,9 @@
 
   <h1>Miss Hibisuku presents <span>Winter 2026</span> OST Selection</h1>
   <div id="winamp-container"></div>
+  <div id="tracklist"></div>
 
- <script src="https://unpkg.com/webamp@2.3.1/built/webamp.bundle.min.js"></script>   
+  <script src="https://unpkg.com/webamp@2.3.1/built/webamp.bundle.min.js"></script>
   <script>
   const webamp = new Webamp({
     autoplay: true,
@@ -143,7 +175,7 @@
       { metaData: { artist: "Miku Hatsune", title: "We Wish You A Merry Christmas" }, url: "./audio/35.mp3" }
     ],
     initialSkin: {
-      url: "./Kanon 1.wsz"
+      url: "./kanon.wsz"
     }
   });
   webamp.renderWhenReady(document.getElementById('winamp-container'));
@@ -165,6 +197,27 @@
     flake.style.opacity = Math.random() * 0.5 + 0.3;
     document.body.appendChild(flake);
   }
+
+  // Tracklist cliquable
+  const tracklist = document.getElementById('tracklist');
+  webamp.playlist.tracks.forEach((track, i) => {
+    const item = document.createElement('div');
+    item.textContent = `${String(i + 1).padStart(2, '0')}  ${track.metaData.title}`;
+    item.addEventListener('click', () => {
+      webamp.playlist.setCurrentTrack(i);
+      webamp.play();
+    });
+    tracklist.appendChild(item);
+  });
+
+  function highlightTrack() {
+    const current = webamp.playlist.currentTrackIndex;
+    tracklist.querySelectorAll('div').forEach((el, i) => {
+      el.classList.toggle('active', i === current);
+    });
+  }
+  webamp.addEventListener('playlistcurrenttrackchange', highlightTrack);
+  highlightTrack();
   </script>
   <p style="position:fixed; bottom:10px; font-size:0.75rem; opacity:0.5; z-index:1;">
   ♪ click anywhere to enable sound or press play on the player
