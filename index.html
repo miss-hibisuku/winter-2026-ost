@@ -81,7 +81,7 @@
     .player {
   z-index: 1;
   width: 340px;
-  background: linear-gradient(rgba(0,1,84,0.6), rgba(0,1,84,0.6)), url("images/image-player.png") center/cover no-repeat;
+  background: linear-gradient(rgba(0,1,84,0.6), rgba(0,1,84,0.6)), url("images/image-player.jpg") center/cover no-repeat;
   border: 1px solid rgba(255,255,255,0.15);
   border-radius: 8px;
   padding: 16px;
@@ -243,134 +243,157 @@
   <audio id="audio"></audio>
 
   <script>
-  const tracks = [
-    { artist: "Takeshi Abo", title: "雛水 -Apostle- (monochrome)", url: "./audio/01.mp3" },
-    { artist: "Takeshi Abo", title: "慈愛 -The third messiah- (monochrome)", url: "./audio/02.mp3" },
-    { artist: "Kenji Kawai", title: "Ripples", url: "./audio/03.mp3" },
-    { artist: "Card of Destiny", title: "Hikari to Yami no Tougou Mono", url: "./audio/04.mp3" },
-    { artist: "Snow Memoria", title: "Truth- REM れむにゃんfeat. APPLE project", url: "./audio/05.mp3" },
-    { artist: "Vampire Princess Miyu", title: "Himiko, The Psychic Medium", url: "./audio/06.mp3" },
-    { artist: "Shugo Chara", title: "Happy Xmas", url: "./audio/07.mp3" },
-    { artist: "来兎", title: "Raison D'etre", url: "./audio/08.mp3" },
-    { artist: "Snow Kiss [ONE]", title: "Eternity - Midnight TV Version", url: "./audio/09.mp3" },
-    { artist: "Snow Moon Flower", title: "02.white grace - original", url: "./audio/10.mp3" },
-    { artist: "Fragments of memories", title: "追想", url: "./audio/11.mp3" },
-    { artist: "Gin'iro no Ki ~Konayuki no Photograph~", title: "DREAM EATER", url: "./audio/12.mp3" },
-    { artist: "APPLE LEAF", title: "White Album -Christmas Eve-", url: "./audio/13.mp3" },
-    { artist: "APPLE LEAF", title: "Confused e - mo - tion -MMK Mix-", url: "./audio/14.mp3" },
-    { artist: "another ONE", title: "雪のように白く", url: "./audio/15.mp3" },
-    { artist: "Tenshi no Oshigoto", title: "Their Wishes Afterward - pure snows", url: "./audio/16.mp3" },
-    { artist: "Card of Destiny", title: "陽下泡影", url: "./audio/17.mp3" },
-    { artist: "Fragments of memories", title: "永遠", url: "./audio/18.mp3" },
-    { artist: "PATLABOR 2", title: "At Parting", url: "./audio/19.mp3" },
-    { artist: "Yume Nikki - Dream Diary", title: "Snow Valley", url: "./audio/20.mp3" },
-    { artist: "quilt", title: "fumin_8", url: "./audio/21.mp3" },
-    { artist: "eleison", title: "Days - A Conclusion", url: "./audio/22.mp3" },
-    { artist: "Dodonpachi Daioujou", title: "Extra Main Menu", url: "./audio/23.mp3" },
-    { artist: "Higanbana", title: "丑ノ刻参り", url: "./audio/24.mp3" },
-    { artist: "ONE ~Kagayaku Kisetsu e~", title: "Reminiscence", url: "./audio/25.mp3" },
-    { artist: "Umineko", title: "Psy-chorus", url: "./audio/26.mp3" },
-    { artist: "Kamaitachi no Yoru", title: "Introduction", url: "./audio/27.mp3" },
-    { artist: "clannad", title: "Town, Flow of Time, People", url: "./audio/28.mp3" },
-    { artist: "YU-NO", title: "Sword Cape", url: "./audio/29.mp3" },
-    { artist: "Umineko Chiru", title: "S/he end", url: "./audio/30.mp3" },
-    { artist: "Lunatic Dawn", title: "Passage of the Book", url: "./audio/31.mp3" },
-    { artist: "星の王子さま P.o.l.c. - 冬空の星屑", title: "Stardust in the Winter Sky", url: "./audio/32.mp3" },
-    { artist: "another ONE", title: "雨", url: "./audio/33.mp3" },
-    { artist: "Miss Hibisuku", title: "Lullaby Angel Night", url: "./audio/34.mp3" },
-    { artist: "Miku Hatsune", title: "We Wish You A Merry Christmas", url: "./audio/35.mp3" }
-  ];
+const tracks = [
+  { artist: "Takeshi Abo", title: "雛水 -Apostle- (monochrome)", url: "./audio/01.mp3" },
+  { artist: "Takeshi Abo", title: "慈愛 -The third messiah- (monochrome)", url: "./audio/02.mp3" },
+  { artist: "Kenji Kawai", title: "Ripples", url: "./audio/03.mp3" },
+  { artist: "Card of Destiny", title: "Hikari to Yami no Tougou Mono", url: "./audio/04.mp3" },
+  { artist: "Snow Memoria", title: "Truth- REM れむにゃんfeat. APPLE project", url: "./audio/05.mp3" },
+  { artist: "Vampire Princess Miyu", title: "Himiko, The Psychic Medium", url: "./audio/06.mp3" },
+  { artist: "Shugo Chara", title: "Happy Xmas", url: "./audio/07.mp3" },
+  { artist: "来兎", title: "Raison D'etre", url: "./audio/08.mp3" },
+  { artist: "Snow Kiss [ONE]", title: "Eternity - Midnight TV Version", url: "./audio/09.mp3" },
+  { artist: "Snow Moon Flower", title: "02.white grace - original", url: "./audio/10.mp3" },
+  { artist: "Fragments of memories", title: "追想", url: "./audio/11.mp3" },
+  { artist: "Gin'iro no Ki ~Konayuki no Photograph~", title: "DREAM EATER", url: "./audio/12.mp3" },
+  { artist: "APPLE LEAF", title: "White Album -Christmas Eve-", url: "./audio/13.mp3" },
+  { artist: "APPLE LEAF", title: "Confused e - mo - tion -MMK Mix-", url: "./audio/14.mp3" },
+  { artist: "another ONE", title: "雪のように白く", url: "./audio/15.mp3" },
+  { artist: "Tenshi no Oshigoto", title: "Their Wishes Afterward - pure snows", url: "./audio/16.mp3" },
+  { artist: "Card of Destiny", title: "陽下泡影", url: "./audio/17.mp3" },
+  { artist: "Fragments of memories", title: "永遠", url: "./audio/18.mp3" },
+  { artist: "PATLABOR 2", title: "At Parting", url: "./audio/19.mp3" },
+  { artist: "Yume Nikki - Dream Diary", title: "Snow Valley", url: "./audio/20.mp3" },
+  { artist: "quilt", title: "fumin_8", url: "./audio/21.mp3" },
+  { artist: "eleison", title: "Days - A Conclusion", url: "./audio/22.mp3" },
+  { artist: "Dodonpachi Daioujou", title: "Extra Main Menu", url: "./audio/23.mp3" },
+  { artist: "Higanbana", title: "丑ノ刻参り", url: "./audio/24.mp3" },
+  { artist: "ONE ~Kagayaku Kisetsu e~", title: "Reminiscence", url: "./audio/25.mp3" },
+  { artist: "Umineko", title: "Psy-chorus", url: "./audio/26.mp3" },
+  { artist: "Kamaitachi no Yoru", title: "Introduction", url: "./audio/27.mp3" },
+  { artist: "clannad", title: "Town, Flow of Time, People", url: "./audio/28.mp3" },
+  { artist: "YU-NO", title: "Sword Cape", url: "./audio/29.mp3" },
+  { artist: "Umineko Chiru", title: "S/he end", url: "./audio/30.mp3" },
+  { artist: "Lunatic Dawn", title: "Passage of the Book", url: "./audio/31.mp3" },
+  { artist: "星の王子さま P.o.l.c. - 冬空の星屑", title: "Stardust in the Winter Sky", url: "./audio/32.mp3" },
+  { artist: "another ONE", title: "雨", url: "./audio/33.mp3" },
+  { artist: "Miss Hibisuku", title: "Lullaby Angel Night", url: "./audio/34.mp3" },
+  { artist: "Miku Hatsune", title: "We Wish You A Merry Christmas", url: "./audio/35.mp3" }
+];
 
-  const audio = document.getElementById('audio');
-  const playBtn = document.getElementById('play-btn');
-  const prevBtn = document.getElementById('prev-btn');
-  const nextBtn = document.getElementById('next-btn');
-  const nowPlaying = document.getElementById('now-playing');
-  const progressBar = document.getElementById('progress-bar');
-  const progressFill = document.getElementById('progress-fill');
-  const timeCurrent = document.getElementById('time-current');
-  const timeTotal = document.getElementById('time-total');
-  const tracklist = document.getElementById('tracklist');
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('play-btn');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const nowPlaying = document.getElementById('now-playing');
+const progressBar = document.getElementById('progress-bar');
+const progressFill = document.getElementById('progress-fill');
+const timeCurrent = document.getElementById('time-current');
+const timeTotal = document.getElementById('time-total');
+const tracklist = document.getElementById('tracklist');
 
-  let currentTrack = 0;
-  let isPlaying = false;
+let currentTrack = 0;
+let isPlaying = false;
 
-  // Build tracklist
-  tracks.forEach((track, i) => {
-    const item = document.createElement('div');
-    item.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span><span class="title">${track.title}</span>`;
-    item.addEventListener('click', () => loadTrack(i));
-    tracklist.appendChild(item);
+// Charger la track 1 au chargement (sans play)
+audio.src = tracks[0].url;
+nowPlaying.textContent = tracks[0].title;
+
+// Build tracklist
+tracks.forEach((track, i) => {
+  const item = document.createElement('div');
+  item.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span><span class="title">${track.title}</span>`;
+  item.addEventListener('click', () => loadTrack(i, true));
+  tracklist.appendChild(item);
+});
+
+function loadTrack(i, play) {
+  currentTrack = i;
+  audio.src = tracks[i].url;
+  nowPlaying.textContent = tracks[i].title;
+  updateActive();
+  if (play) audio.play().catch(() => {});
+}
+
+function updateActive() {
+  tracklist.querySelectorAll('div').forEach((el, i) => {
+    el.classList.toggle('active', i === currentTrack);
   });
+}
 
-  function loadTrack(i) {
-    currentTrack = i;
-    audio.src = tracks[i].url;
-    nowPlaying.textContent = tracks[i].title;
-    updateActive();
+function formatTime(s) {
+  if (!s || isNaN(s)) return '0:00';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${String(sec).padStart(2, '0')}`;
+}
+
+playBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    audio.pause();
+    playBtn.textContent = '▶';
+  } else {
     audio.play().catch(() => {});
+    playBtn.textContent = '⏸';
   }
+  isPlaying = !isPlaying;
+});
 
-  function updateActive() {
-    tracklist.querySelectorAll('div').forEach((el, i) => {
-      el.classList.toggle('active', i === currentTrack);
-    });
-  }
+nextBtn.addEventListener('click', () => {
+  loadTrack((currentTrack + 1) % tracks.length, true);
+  playBtn.textContent = '⏸';
+  isPlaying = true;
+});
 
-  function formatTime(s) {
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60);
-    return `${m}:${String(sec).padStart(2, '0')}`;
-  }
+prevBtn.addEventListener('click', () => {
+  loadTrack((currentTrack - 1 + tracks.length) % tracks.length, true);
+  playBtn.textContent = '⏸';
+  isPlaying = true;
+});
 
-  playBtn.addEventListener('click', () => {
-    if (isPlaying) {
-      audio.pause();
-      playBtn.textContent = '▶';
-    } else {
-      audio.play();
-      playBtn.textContent = '⏸';
-    }
-    isPlaying = !isPlaying;
-  });
+audio.addEventListener('ended', () => {
+  loadTrack((currentTrack + 1) % tracks.length, true);
+  playBtn.textContent = '⏸';
+  isPlaying = true;
+});
 
-  nextBtn.addEventListener('click', () => {
-    loadTrack((currentTrack + 1) % tracks.length);
-  });
-
-  prevBtn.addEventListener('click', () => {
-    loadTrack((currentTrack - 1 + tracks.length) % tracks.length);
-  });
-
-  audio.addEventListener('ended', () => {
-    loadTrack((currentTrack + 1) % tracks.length);
-  });
-
-  audio.addEventListener('timeupdate', () => {
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
     progressFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
     timeCurrent.textContent = formatTime(audio.currentTime);
     timeTotal.textContent = formatTime(audio.duration);
-  });
+  }
+});
 
-  progressBar.addEventListener('click', (e) => {
+progressBar.addEventListener('click', (e) => {
+  if (audio.duration) {
     const rect = progressBar.getBoundingClientRect();
     const pct = (e.clientX - rect.left) / rect.width;
     audio.currentTime = pct * audio.duration;
-  });
-
-  // Flocons
-  const symbols = ['❄', '❅', '❆', '✻', '•'];
-  for (let i = 0; i < 40; i++) {
-    const flake = document.createElement('div');
-    flake.className = 'snowflake';
-    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    flake.style.left = Math.random() * 100 + 'vw';
-    flake.style.fontSize = (Math.random() * 20 + 16) + 'px';
-    flake.style.animationDuration = (Math.random() * 10 + 15) + 's';
-    flake.style.animationDelay = (Math.random() * 10) + 's';
-    flake.style.opacity = Math.random() * 0.5 + 0.3;
-    document.body.appendChild(flake);
   }
+});
+
+// Click anywhere = play (première fois)
+document.body.addEventListener('click', function startMusic() {
+  audio.play().catch(() => {});
+  playBtn.textContent = '⏸';
+  isPlaying = true;
+  document.body.removeEventListener('click', startMusic);
+}, { once: true });
+
+// Flocons
+const symbols = ['❄', '❅', '❆', '✻', '•'];
+for (let i = 0; i < 40; i++) {
+  const flake = document.createElement('div');
+  flake.className = 'snowflake';
+  flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  flake.style.left = Math.random() * 100 + 'vw';
+  flake.style.fontSize = (Math.random() * 20 + 16) + 'px';
+  flake.style.animationDuration = (Math.random() * 10 + 15) + 's';
+  flake.style.animationDelay = (Math.random() * 10) + 's';
+  flake.style.opacity = Math.random() * 0.5 + 0.3;
+  document.body.appendChild(flake);
+}   
   </script>
   <p style="position:fixed; bottom:10px; font-size:0.75rem; opacity:0.5; z-index:1;">
   ♪ click anywhere to enable sound
