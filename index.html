@@ -153,13 +153,20 @@
       opacity: 0.7;
     }
 
-    /* ===== TRACKLIST ===== */
-    .tracklist {
+    /* ===== CONTENT ROW (desktop: tracklist gauche + guestbook droite) ===== */
+    .content-row {
       z-index: 1;
-      width: 340px;
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      align-items: flex-start;
+    }
+
+    /* ===== TRACKLIST (gauche sur desktop) ===== */
+    .tracklist {
+      width: 200px;
       max-height: 200px;
       overflow-y: auto;
-      margin-top: 12px;
       background: rgba(0, 1, 84, 0.7);
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 8px;
@@ -202,62 +209,60 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== GUESTBOOK ===== */
+    /* ===== GUESTBOOK (droite sur desktop) ===== */
     .guestbook {
-      z-index: 1;
-      width: 340px;
-      margin-top: 12px;
+      width: 180px;
       background: rgba(0, 1, 84, 0.7);
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 8px;
       padding: 12px;
     }
     .guestbook h2 {
-      font-size: 1rem;
-      margin-bottom: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
       text-align: center;
     }
     .guestbook form {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-bottom: 10px;
     }
     .guestbook input,
     .guestbook textarea {
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.3);
       border-radius: 4px;
-      padding: 6px 8px;
+      padding: 5px 6px;
       color: #fff;
       font-family: 'DotGothic16', monospace;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
     }
     .guestbook textarea {
       resize: none;
-      height: 50px;
+      height: 45px;
     }
     .guestbook button {
       background: transparent;
       border: 1px solid #fff;
       color: #fff;
-      padding: 6px;
+      padding: 5px;
       border-radius: 4px;
       cursor: pointer;
       font-family: 'DotGothic16', monospace;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
     }
     .guestbook button:hover {
       background: rgba(255,255,255,0.15);
     }
     .guestbook-list {
-      max-height: 150px;
+      max-height: 120px;
       overflow-y: auto;
     }
     .gb-entry {
-      padding: 6px 4px;
+      padding: 5px 4px;
       border-bottom: 1px solid rgba(255,255,255,0.1);
-      font-size: 0.7rem;
+      font-size: 0.65rem;
     }
     .gb-entry .gb-name {
       color: #e8a0bf;
@@ -265,10 +270,30 @@
     }
     .gb-entry .gb-date {
       opacity: 0.5;
-      font-size: 0.6rem;
+      font-size: 0.55rem;
     }
     .gb-entry p {
-      margin: 4px 0 0;
+      margin: 3px 0 0;
+    }
+
+    /* ===== GUESTBOOK TOGGLE (mobile uniquement) ===== */
+    .guestbook-toggle {
+      display: none;
+      z-index: 1;
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-family: 'DotGothic16', monospace;
+      font-size: 0.85rem;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
     }
 
     @media (max-width: 768px) {
@@ -287,15 +312,27 @@
         top: 10vh;
       }
       .player {
-        min-height: 280px;
-        width: 85vw;
+        min-height: 180px;
+        width: 50vw;
+      }
+      .content-row {
+        flex-direction: column;
+        align-items: center;
+        width: 50vw;
       }
       .tracklist {
-        width: 85vw;
+        width: 100%;
         max-height: 150px;
       }
       .guestbook {
-        width: 85vw;
+        display: none;
+        width: 100%;
+      }
+      .guestbook.open {
+        display: block;
+      }
+      .guestbook-toggle {
+        display: block;
       }
       h1 {
         font-size: 1rem;
@@ -330,17 +367,20 @@
     </div>
   </div>
 
-  <div class="tracklist" id="tracklist"></div>
-
-  <div class="guestbook">
-    <h2>Guestbook</h2>
-    <form id="guestbook-form">
-      <input type="text" id="gb-name" placeholder="Ton pseudo" required maxlength="30">
-      <textarea id="gb-message" placeholder="Ton message..." required maxlength="200"></textarea>
-      <button type="submit">Envoyer</button>
-    </form>
-    <div class="guestbook-list" id="guestbook-list"></div>
+  <div class="content-row">
+    <div class="tracklist" id="tracklist"></div>
+    <div class="guestbook" id="guestbook">
+      <h2>Guestbook</h2>
+      <form id="guestbook-form">
+        <input type="text" id="gb-name" placeholder="Your name" required maxlength="30">
+        <textarea id="gb-message" placeholder="Your message..." required maxlength="200"></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <div class="guestbook-list" id="guestbook-list"></div>
+    </div>
   </div>
+
+  <button class="guestbook-toggle" id="guestbook-toggle">Guestbook</button>
 
   <audio id="audio"></audio>
 
@@ -493,6 +533,16 @@
     flake.style.opacity = Math.random() * 0.5 + 0.3;
     document.body.appendChild(flake);
   }
+
+  // Toggle guestbook sur mobile
+  const gbToggle = document.getElementById('guestbook-toggle');
+  const gbBlock = document.getElementById('guestbook');
+  gbToggle.addEventListener('click', () => {
+    gbBlock.classList.toggle('open');
+    if (gbBlock.classList.contains('open')) {
+      gbToggle.style.animation = 'none';
+    }
+  });
 
   // ===== GUESTBOOK SUPABASE =====
   const supabaseClient = createClient("https://fxmknbudvakthboutwra.supabase.co", "sb_publishable_wMcuOSR6uFuIfkX3dt3WYw_Q0rMG9pE");
