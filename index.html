@@ -150,7 +150,7 @@
     .tracklist {
       z-index: 1;
       width: 340px;
-      max-height: 260px;
+      max-height: 200px;
       overflow-y: auto;
       margin-top: 12px;
       background: rgba(0, 1, 84, 0.7);
@@ -196,24 +196,26 @@
     }
 
     @media (max-width: 768px) {
-      .image-bas-droite {
-        right: 5%;
-        bottom: -5vh;
-        height: 30dvh;
-        width: 30%;
-      }
-      .image-gauche {
-        top: -15vh;
-        width: 35%;
-        height: 70vh;
-      }
-      .player, .tracklist {
-        width: 90vw;
-      }
-      .tracklist {
-        max-height: 200px;
-      }
-    }
+  .image-bas-droite {
+    right: 5%;
+    bottom: -5vh;
+    height: 30dvh;
+    width: 30%;
+  }
+  .image-gauche {
+    top: -15vh;
+    width: 35%;
+    height: 70vh;
+  }
+  .player {
+    min-height: 280px;
+    width: 85vw;
+  }
+  .tracklist {
+    width: 85vw;
+    max-height: 150px;
+  }
+}   
   </style>
 </head>
 <body>
