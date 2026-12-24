@@ -205,8 +205,8 @@
     /* ===== GUESTBOOK (fixé à gauche sur desktop) ===== */
     .guestbook {
       position: fixed;
-      left: 30px;
-      top: 50%;
+      left: 100px;
+      top: calc(50% + 80px);
       transform: translateY(-50%);
       z-index: 1;
       width: 180px;
@@ -555,6 +555,7 @@
       date: new Date().toISOString()
     });
     guestbookForm.reset();
+    loadMessages();
   });
 
   async function loadMessages() {
