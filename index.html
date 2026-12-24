@@ -77,6 +77,10 @@
     }
     h1 span { color: #e8a0bf; }
 
+    .mobile-break {
+  display: none;
+}
+
     /* ===== PLAYER ===== */
     .player {
   z-index: 1;
@@ -225,6 +229,9 @@
     font-size: 1rem;
     text-align: center;
   }
+    .mobile-break {
+    display: block;
+  }
 }   
   </style>
 </head>
@@ -233,7 +240,7 @@
   <img src="images/lady-snow-2.jpg" class="image-gauche" alt="">
   <img src="images/two-lady-snow.png" class="image-bas-droite" alt="">
 
-  <h1>Miss Hibisuku presents <span>Winter 2026</span> OST Selection</h1>
+  <h1>Miss Hibisuku presents <span>Winter 2026</span><br class="mobile-break"> OST Selection</h1>   
 
   <div class="player">
     <div class="now-playing" id="now-playing">—</div>
